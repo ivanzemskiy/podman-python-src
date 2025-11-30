@@ -120,5 +120,11 @@ RUN set -eux; \
 	python3.14 --version; \
 	pip3.14 --version
 
+# podman build --target artifact_exporter --output type=local,dest=~/.soft/python-3.14 . 
+## This option is not available with the remote Podman client, including Mac and Windows
+# FROM scratch AS artifact_exporter
+# COPY --from=builder /home/${username}/.soft/python /
 CMD ["bash"]
+# mount cant be used with Podman client also, so only copy (cp)
 # podman build --pull=never --build-arg=username=ivansoft -t python-src .
+# podman cp bbc:/home/ivansoft/.soft/python-3.14 ~/.soft
