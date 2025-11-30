@@ -45,14 +45,14 @@ RUN set -eux; \
     "Types: deb deb-src" \
     "# https://apt.llvm.org/" \
     "URIs: http://apt.llvm.org/trixie/" \
-    "Suites: llvm-toolchain-trixie-21" \
+	"Suites: llvm-toolchain-trixie-20" \
     "Components: main" \
     >> /etc/apt/sources.list.d/debian.sources; \
     \
     wget -qO- https://apt.llvm.org/llvm-snapshot.gpg.key | tee /etc/apt/trusted.gpg.d/apt.llvm.org.asc; \
     apt-get update; \
     apt-get install -y --no-install-recommends \
-        clang-19 lldb-19 lld-19 \
+		clang-20 lldb-20 lld-20 \
     ; \
     apt-get dist-clean
 
