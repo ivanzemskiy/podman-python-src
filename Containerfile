@@ -110,12 +110,11 @@ RUN set -eux; \
 	rm -rf /usr/src/python; \
 	\
     apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; \
-	apt-get dist-clean
-
-RUN cd /home/ivansoft/.soft/python; \
+	apt-get dist-clean; \
+	\
+	cd /home/ivansoft/.soft/python/bin; \
     ls -al; \
-	export PYTHONDONTWRITEBYTECODE=1; \
-	python3 --version; \
-	pip3 --version
+	python3.14 --version; \
+	pip3.14 --version
 
 CMD ["bash"]
