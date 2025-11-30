@@ -1,6 +1,8 @@
 # https://github.com/docker-library/buildpack-deps/blob/master/debian/trixie/curl/Dockerfile
 # wget, curl
 FROM buildpack-deps:trixie-curl
+ARG username
+# WORKDIR /root
 
 # Python from Source
 # https://github.com/docker-library/python/blob/master/3.14/trixie/Dockerfile
@@ -9,6 +11,7 @@ ENV PYTHON_VERSION 3.14.0
 # environment variable persists after the build, e.g. when you run docker exec -it ... bash
 # debconf: unable to initialize frontend error
 # ENV DEBIAN_FRONTEND noninteractive
+ARG DEBIAN_FRONTEND=noninteractive
 
 RUN set -eux; \
     apt-get update; \
@@ -74,7 +77,7 @@ RUN set -eux; \
 		$(test "${gnuArch%%-*}" != 'riscv64' && echo '--with-lto') \
 		--with-ensurepip \
         \
-        --prefix="/home/ivansoft/.soft/python" \
+		--prefix="/home/${username}/.soft/python" \
         --enable-big-digits=15 \
         --without-remote-debug \
         --disable-safety \
@@ -112,9 +115,10 @@ RUN set -eux; \
     apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; \
 	apt-get dist-clean; \
 	\
-	cd /home/ivansoft/.soft/python/bin; \
+	cd /home/${username}/.soft/python/bin; \
     ls -al; \
 	python3.14 --version; \
 	pip3.14 --version
 
 CMD ["bash"]
+# podman build --pull=never --build-arg=username=ivansoft -t python-src .
