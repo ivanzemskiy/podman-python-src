@@ -40,19 +40,21 @@ RUN set -eux; \
     ; \
 	apt-get dist-clean
 
+# https://github.com/python/cpython/blob/main/Tools/jit/README.md
+ARG LLVM_VERSION=21
 RUN set -eux; \
     printf "\n%s\n%s\n%s\n%s\n%s\n"\
     "Types: deb deb-src" \
     "# https://apt.llvm.org/" \
     "URIs: http://apt.llvm.org/trixie/" \
-	"Suites: llvm-toolchain-trixie-20" \
+	"Suites: llvm-toolchain-trixie-${LLVM_VERSION}" \
     "Components: main" \
     >> /etc/apt/sources.list.d/debian.sources; \
     \
     wget -qO- https://apt.llvm.org/llvm-snapshot.gpg.key | tee /etc/apt/trusted.gpg.d/apt.llvm.org.asc; \
     apt-get update; \
     apt-get install -y --no-install-recommends \
-		clang-20 lldb-20 lld-20 \
+		clang-${LLVM_VERSION} lldb-${LLVM_VERSION} lld-${LLVM_VERSION} \
     ; \
     apt-get dist-clean
 
