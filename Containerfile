@@ -14,6 +14,9 @@ ENV PYTHON_VERSION 3.14.0
 ARG DEBIAN_FRONTEND=noninteractive
 
 RUN set -eux; \
+	\
+	[ -z "${username}" ] && echo "ERROR: username build argument is required!" && exit 1; \
+	\
     apt-get update; \
     apt-get install -y --no-install-recommends \
         xz-utils \
