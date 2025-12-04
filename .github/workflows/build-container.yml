@@ -19,4 +19,4 @@ jobs:
     - name: Build container image with Podman
       # Ubuntu runners come with podman pre-installed.
       run: |
-        podman build -f Containerfile -t python-src .
+        podman build --build-arg=username=ivansoft -f Containerfile -t python-src .
