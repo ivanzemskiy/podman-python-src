@@ -52,6 +52,7 @@ RUN set -eux; \
 	wget https://apt.llvm.org/llvm.sh; \
 	chmod +x llvm.sh; \
 	# workaround (see https://apt.llvm.org/#llvmsh, there's no llvm-toolchain-trixie-19)
+	# listed here https://apt.llvm.org/trixie/dists/
 	sed -i 's/LLVM_VERSION_PATTERNS\[19\]="-19"/LLVM_VERSION_PATTERNS\[19\]=""/' llvm.sh; \
 	./llvm.sh ${LLVM_VERSION}; \
 	# apt-get install -y clang-19 lldb-19 lld-19 clangd-19
